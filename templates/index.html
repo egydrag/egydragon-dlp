@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/main.css') }}"
+    />
+    <title>{{ title }}</title>
+  </head>
+  <body>
+    <div class="lang-switch">
+      <button id="lang-toggle">عربي</button>
+    </div>
+
+    <div class="container">
+      <div class="header">
+        <h1>
+          <span class="youtube-icon">▶</span>
+          <span class="lang-en">Download YouTube Video</span>
+          <span class="lang-ar" style="display: none">تحميل فيديو يوتيوب</span>
+        </h1>
+        <p>
+          <span class="lang-en">Paste the URL and Download</span>
+          <span class="lang-ar" style="display: none"
+            >الصق رابط الفيديو وابدأ التحميل فوراً</span
+          >
+        </p>
+      </div>
+
+      <form id="youtubeForm">
+        <div class="form-group">
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="vidurl"
+              name="vidurl"
+              placeholder="https://www.youtube.com/watch?v=..."
+              autocomplete="off"
+            />
+            <span class="input-icon">🔗</span>
+            <button type="button" class="paste-btn" id="pasteBtn">
+              <span class="lang-en">📋 Paste</span>
+              <span class="lang-ar" style="display: none">📋 لصق</span>
+            </button>
+          </div>
+          <div class="error-message" id="urlError"></div>
+          <div class="success-message" id="urlSuccess">
+            <span class="lang-en">The Link is true ✓</span>
+            <span class="lang-ar" style="display: none">✓ الرابط صحيح!</span>
+          </div>
+        </div>
+
+        <div id="videoContainer">
+          <iframe
+            allowfullscreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          ></iframe>
+        </div>
+
+        <div class="progress-container" id="downloadProgress">
+          <div class="progress-bar-wrapper">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-text">
+            <span class="lang-en">Downloading...</span>
+            <span class="lang-ar" style="display: none">جاري التحميل...</span>
+          </div>
+        </div>
+
+        <button type="submit" class="download-btn" id="downloadBtn">
+          <span class="lang-en">⬇️ Download</span>
+          <span class="lang-ar" style="display: none">⬇️ تحميل الفيديو</span>
+        </button>
+      </form>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-text">
+            <span class="lang-en">Fast & Safe</span>
+            <span class="lang-ar" style="display: none">سريع وآمن</span>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎬</div>
+          <div class="feature-text">
+            <span class="lang-en">High Quality</span>
+            <span class="lang-ar" style="display: none">جودة عالية</span>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🆓</div>
+          <div class="feature-text">
+            <span class="lang-en">All Free</span>
+            <span class="lang-ar" style="display: none">مجاني تماماً</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>
